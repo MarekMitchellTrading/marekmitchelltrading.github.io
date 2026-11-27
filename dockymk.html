@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DockyMK — Docker, managed in one place</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
     :root {
       --ink: #101722;
@@ -148,6 +149,18 @@
       padding: 44px;
       background: var(--orange);
     }
+    .apply {
+      margin-top: 40px;
+      padding: 44px;
+      border: 1px solid var(--ink);
+      background: var(--green);
+    }
+    .apply-content { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: end; }
+    .apply h2 { font-size: clamp(36px, 4vw, 54px); }
+    .apply p { max-width: 700px; margin: 18px 0 0; line-height: 1.65; }
+    .application-details { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .application-details span { padding: 8px 11px; border: 1px solid rgba(16,23,34,.45); font-size: 12px; font-weight: 700; }
+    .apply-note { margin-top: 18px; font-size: 12px; }
     .cta h2 { max-width: 600px; font-size: clamp(36px, 4vw, 54px); }
     footer { padding: 48px 32px; background: var(--ink); color: white; }
     .footer-inner { max-width: 1216px; margin: auto; display: flex; justify-content: space-between; align-items: end; }
@@ -165,7 +178,8 @@
       header { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
       .brand { gap: 8px; font-size: 14px; }
       .brand-mark { width: 30px; height: 30px; }
-      nav { width: 100%; justify-content: space-between; font-size: 10px; }
+      nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; font-size: 10px; }
+      nav .contact-link { width: 100%; }
       .hero { padding-top: 56px; }
       h1 { font-size: 58px; }
       .hero-copy { font-size: 16px; }
@@ -177,6 +191,8 @@
       .feature, .feature:first-child { min-height: auto; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .feature h3 { margin-top: 22px; }
       .cta { align-items: flex-start; flex-direction: column; padding: 28px 22px; }
+      .apply { padding: 28px 22px; }
+      .apply-content { grid-template-columns: 1fr; gap: 24px; }
       footer { padding: 40px 20px; }
       .footer-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
       .footer-meta { text-align: left; }
@@ -196,6 +212,7 @@
       <nav aria-label="Primary navigation">
         <a class="nav-section" href="index.html">Home</a>
         <a class="nav-section" href="#platform">Platform</a>
+        <a href="./founders.html">Founders</a>
         <a class="contact-link" href="mailto:marek.marekmitchelltrading@gmail.com">marek.marekmitchelltrading@gmail.com</a>
       </nav>
     </header>
@@ -248,6 +265,23 @@
       <section class="cta">
         <h2>Bring your Docker servers together.</h2>
         <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=DockyMK">Get in touch</a>
+      </section>
+
+      <section class="apply" aria-labelledby="apply-title">
+        <div class="apply-content">
+          <div>
+            <h2 id="apply-title">Apply to use DockyMK.</h2>
+            <p>Interested in using DockyMK? Email us your details and tell us what you would like to do with it.</p>
+            <div class="application-details" aria-label="Details to include in your application">
+              <span>First name</span>
+              <span>Last name</span>
+              <span>Your email address</span>
+              <span>Your request</span>
+            </div>
+            <p class="apply-note">Applications are handled by email; this website does not collect or store application details.</p>
+          </div>
+          <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=DockyMK%20access%20request&amp;body=First%20name%3A%0D%0ALast%20name%3A%0D%0AYour%20email%20address%3A%0D%0AYour%20request%3A">Apply by email</a>
+        </div>
       </section>
     </main>
   </div>
