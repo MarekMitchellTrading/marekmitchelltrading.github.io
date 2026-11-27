@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Marek & Mitchell Trading</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --ink: #101722;
+      --paper: #f3f1eb;
+      --green: #8bc6a1;
+      --blue: #b9d7e8;
+      --orange: #e8a36d;
+      --line: rgba(16, 23, 34, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1280px; margin: auto; padding: 0 32px; }
+    header {
+      position: sticky; top: 0; z-index: 10; min-height: 88px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; transform: rotate(45deg); }
+    .brand-mark span { background: var(--ink); }
+    .brand-mark span:last-child { background: var(--green); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 700; }
+    nav a { padding: 8px 0; border-bottom: 2px solid transparent; }
+    nav a:hover { border-color: var(--ink); }
+    .hero { padding: 110px 0 82px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--ink); }
+    h1 { max-width: 900px; margin: 0; font:  clamp(62px, 9vw, 112px)/.86 Georgia, "Times New Roman", serif; letter-spacing: -.065em; }
+    h1 em { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+    .hero-copy { max-width: 690px; margin: 30px 0 0; font-size: 19px; line-height: 1.7; color: rgba(16,23,34,.76); }
+    .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; padding: 0 24px; border: 1px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .button.primary { background: var(--ink); color: white; }
+    .button.primary:hover { background: transparent; color: var(--ink); }
+    .contact-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; padding-bottom: 100px; }
+    .brief, .direct { padding: 40px; border: 1px solid var(--ink); }
+    .brief { background: var(--blue); }
+    .direct { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: var(--green); }
+    h2 { margin: 0; font: clamp(32px, 4vw, 48px)/.98 Georgia, serif; letter-spacing: -.04em; }
+    .brief > p, .direct p { max-width: 620px; margin: 18px 0 0; line-height: 1.7; color: rgba(16,23,34,.76); }
+    .prompt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 30px 0; padding: 0; list-style: none; }
+    .prompt-list li { padding: 14px 0; border-top: 1px solid rgba(16,23,34,.25); font-size: 14px; font-weight: 700; }
+    .prompt-list span { display: block; margin-top: 5px; font-size: 13px; line-height: 1.5; font-weight: 400; color: rgba(16,23,34,.68); }
+    .direct a:not(.button) { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    footer { padding: 48px 32px; background: var(--ink); color: white; }
+    .footer-inner { max-width: 1216px; margin: auto; display: flex; justify-content: space-between; align-items: end; }
+    .footer-brand { font: 34px Georgia, serif; }
+    .footer-meta { text-align: right; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.8; }
+    @media (max-width: 900px) {
+      nav { gap: 12px; font-size: 12px; }
+      nav .nav-section { display: none; }
+      .hero { padding-top: 76px; }
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 0 20px; }
+      header { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+      .brand { gap: 8px; font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; }
+      nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; font-size: 10px; }
+      .hero { padding: 58px 0 52px; }
+      h1 { font-size: 58px; }
+      .hero-copy { font-size: 16px; }
+      .brief, .direct { padding: 26px 22px; }
+      .prompt-list { grid-template-columns: 1fr; }
+      .contact-layout { padding-bottom: 70px; }
+      footer { padding: 40px 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 360px) { nav { font-size: 9px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./index.html" aria-label="Marek and Mitchell Trading home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Marek & Mitchell</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-section" href="./index.html">Home</a>
+        <a class="nav-section" href="./founders.html">Founders</a>
+        <a href="./dockymk.html">DockyMK</a>
+        <a href="./braintrdr.html">BrainTrdr</a>
+        <a class="contact-link" href="./contact.html" aria-current="page">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Start a conversation</div>
+        <h1>Tell us what<br><em>you need.</em></h1>
+        <p class="hero-copy">The more specific you can be, the more useful our first reply will be. Share the problem you are trying to solve, what a good outcome looks like, and any details that shape the work. We’ll take it from there.</p>
+      </section>
+      <section class="contact-layout" aria-label="Contact details">
+        <article class="brief">
+          <h2>A useful first message.</h2>
+          <p>There is no need to have everything figured out. A few exact details help us understand your needs and respond with relevant questions or next steps.</p>
+          <ul class="prompt-list">
+            <li>What are you building?<span>Describe the project, problem, or decision you are working on.</span></li>
+            <li>What do you need from us?<span>Include the specific outcome, support, or capabilities you are looking for.</span></li>
+            <li>What is in place today?<span>Share relevant tools, data, systems, or constraints.</span></li>
+            <li>When do you need it?<span>Include any target dates, priorities, and budget range if known.</span></li>
+          </ul>
+          <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=Project%20enquiry&amp;body=What%20I%27m%20working%20on%3A%0D%0A%0D%0AWhat%20I%20need%3A%0D%0A%0D%0ACurrent%20setup%20or%20constraints%3A%0D%0A%0D%0ATimeline%20and%20priorities%3A%0D%0A%0D%0ABudget%20range%20(if%20known)%3A">Email us your brief</a>
+        </article>
+        <aside class="direct">
+          <div>
+            <div class="eyebrow">Direct email</div>
+            <h2>Make it specific. We’ll listen.</h2>
+            <p>Send your notes in whatever format works for you. We’ll reply by email to discuss fit and next steps.</p>
+          </div>
+          <a href="mailto:marek.marekmitchelltrading@gmail.com">marek.marekmitchelltrading@gmail.com</a>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">Marek & Mitchell<br>Trading</div>
+      <div class="footer-meta">
+        A trading and software development partnership<br>
+        <a href="mailto:marek.marekmitchelltrading@gmail.com">marek.marekmitchelltrading@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainTrdr — Historical market analysis in R</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --ink: #101722;
+      --paper: #f3f1eb;
+      --green: #8bc6a1;
+      --blue: #b9d7e8;
+      --orange: #e8a36d;
+      --line: rgba(16, 23, 34, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1280px; margin: auto; padding: 0 32px; }
+    header {
+      position: sticky; top: 0; z-index: 10; min-height: 88px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; transform: rotate(45deg); }
+    .brand-mark span { background: var(--ink); }
+    .brand-mark span:last-child { background: var(--green); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 700; }
+    nav a { padding: 8px 0; border-bottom: 2px solid transparent; }
+    nav a:hover { border-color: var(--ink); }
+    main { padding-bottom: 100px; }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--ink); }
+    h1 { margin: 0; font: clamp(62px, 8vw, 108px)/.86 Georgia, "Times New Roman", serif; letter-spacing: -.065em; }
+    h1 em { display: block; margin-left: .28em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+    .hero-copy { max-width: 600px; margin: 30px 0 0; font-size: 18px; line-height: 1.65; }
+    .actions { display: flex; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .button.primary { background: var(--ink); color: white; }
+    .button.primary:hover { background: transparent; color: var(--ink); }
+    .terminal {
+      min-height: 390px; padding: 24px; border: 1px solid var(--ink); background: var(--blue);
+      box-shadow: 14px 14px 0 var(--green);
+    }
+    .terminal-head { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgba(16,23,34,.3); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .terminal-label { margin: 22px 0 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .chart { height: 174px; padding: 8px 0; border-bottom: 1px solid rgba(16,23,34,.3); background: repeating-linear-gradient(to bottom, transparent 0 42px, rgba(16,23,34,.1) 43px 44px); }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .chart path { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+    .chart path.secondary { stroke: #bd5a31; stroke-dasharray: 6 5; }
+    .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font-size: 12px; font-weight: 700; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .legend i { width: 18px; height: 3px; background: var(--ink); }
+    .legend .second i { background: #bd5a31; }
+    .chart-note { margin: 22px 0 0; font-size: 12px; color: rgba(16,23,34,.65); }
+    .intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; padding: 90px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    h2 { margin: 0; font: clamp(42px, 5vw, 68px)/.96 Georgia, serif; letter-spacing: -.04em; }
+    .intro-copy { max-width: 720px; margin: 0; font-size: 18px; line-height: 1.7; color: rgba(16,23,34,.76); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .feature { min-height: 260px; padding: 32px 28px; border-right: 1px solid var(--line); }
+    .feature:first-child { padding-left: 0; }
+    .feature:last-child { border-right: 0; }
+    .feature-number { font-size: 12px; font-weight: 800; }
+    .feature h3 { margin: 42px 0 12px; font-size: 22px; }
+    .feature p { margin: 0; color: rgba(16,23,34,.68); line-height: 1.65; }
+    .cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 40px; padding: 44px; background: var(--orange); }
+    .cta h2 { max-width: 640px; font-size: clamp(36px, 4vw, 54px); }
+    footer { padding: 48px 32px; background: var(--ink); color: white; }
+    .footer-inner { max-width: 1216px; margin: auto; display: flex; justify-content: space-between; align-items: end; }
+    .footer-brand { font: 34px Georgia, serif; }
+    .footer-meta { text-align: right; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.8; }
+    @media (max-width: 900px) {
+      nav { gap: 12px; font-size: 12px; }
+      nav .nav-section { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 50px; padding: 70px 0 80px; }
+      .terminal { max-width: 620px; width: calc(100% - 14px); }
+      .intro { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 0 20px; }
+      header { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+      .brand { gap: 8px; font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; }
+      nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; font-size: 10px; }
+      .hero { padding-top: 56px; }
+      h1 { font-size: 58px; }
+      .hero-copy { font-size: 16px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .terminal { padding: 20px 16px; }
+      .features { grid-template-columns: 1fr; }
+      .feature, .feature:first-child { min-height: auto; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .feature h3 { margin-top: 22px; }
+      .cta { align-items: flex-start; flex-direction: column; padding: 28px 22px; }
+      footer { padding: 40px 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 360px) { nav { font-size: 9px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./index.html" aria-label="Marek and Mitchell Trading home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Marek & Mitchell</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-section" href="./index.html">Home</a>
+        <a class="nav-section" href="./founders.html">Founders</a>
+        <a href="./dockymk.html">DockyMK</a>
+        <a href="./braintrdr.html" aria-current="page">BrainTrdr</a>
+        <a class="contact-link" href="./contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">A market research workbench in R</div>
+          <h1>History,<em>in focus.</em></h1>
+          <p class="hero-copy">BrainTrdr is an R-built app for exploring historical market data with a collection of analysis and comparison tools. Move quickly from a broad question to a closer look at the data, all in one place.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=BrainTrdr%20enquiry">Ask about BrainTrdr</a>
+            <a class="button" href="#toolkit">Explore the toolkit</a>
+          </div>
+        </div>
+        <div class="terminal" role="img" aria-label="Illustrative chart comparing two historical market series">
+          <div class="terminal-head"><span>BrainTrdr / comparison</span><span>Historical view</span></div>
+          <div class="terminal-label">Relative performance · illustrative</div>
+          <div class="chart">
+            <svg viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 139 L35 127 L70 133 L105 98 L140 110 L175 76 L210 87 L245 66 L280 79 L315 48 L350 57 L385 35 L420 51 L460 22 L500 29"></path>
+              <path class="secondary" d="M0 151 L35 136 L70 143 L105 119 L140 126 L175 101 L210 110 L245 93 L280 103 L315 77 L350 87 L385 69 L420 80 L460 58 L500 65"></path>
+            </svg>
+          </div>
+          <div class="legend"><span><i></i>Series A</span><span class="second"><i></i>Series B</span></div>
+          <p class="chart-note">Concept illustration · not live market data or investment advice</p>
+        </div>
+      </section>
+      <section class="intro">
+        <h2>From raw history<br>to perspective.</h2>
+        <p class="intro-copy">A historical dataset can answer more than one question. BrainTrdr brings analysis and comparison into a single R-powered app, helping you inspect market behaviour over time, compare instruments or periods, and explore the details behind the bigger picture.</p>
+      </section>
+      <section class="features" id="toolkit" aria-label="BrainTrdr analysis tools">
+        <article class="feature">
+          <span class="feature-number">01 / EXPLORE</span>
+          <h3>Study historical behaviour</h3>
+          <p>Look through market history across selected instruments and time periods to understand how price action has unfolded.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">02 / COMPARE</span>
+          <h3>Put markets side by side</h3>
+          <p>Compare historical series and time windows to quickly see where their performance and patterns diverge or align.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-number">03 / INVESTIGATE</span>
+          <h3>Go deeper when it matters</h3>
+          <p>Use a suite of analysis tools to move beyond a quick overview and examine historical data in greater depth.</p>
+        </article>
+      </section>
+      <section class="cta">
+        <h2>Have a question or a use case for BrainTrdr?</h2>
+        <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=BrainTrdr%20enquiry">Talk to us</a>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">BrainTrdr<br>by Marek & Mitchell</div>
+      <div class="footer-meta">
+        Historical market analysis, built in R<br>
+        <a href="./contact.html">Contact us</a> ·
+        <a href="mailto:marek.marekmitchelltrading@gmail.com">marek.marekmitchelltrading@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
