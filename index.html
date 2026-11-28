@@ -189,6 +189,27 @@
     .metric strong { display: block; font-size: 54px; letter-spacing: -0.05em; }
     .metric span { display: block; margin-top: 10px; color: rgba(16,23,34,.65); font-size: 14px; }
 
+    .project-feature {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+      margin-top: 28px;
+      padding: 32px 36px;
+      border: 1px solid var(--ink);
+      background: var(--blue);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .project-feature:hover { background: var(--green); transform: translateY(-2px); }
+    .project-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .project-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .project-feature h2 { margin: 0; font: 42px/.98 Georgia, serif; letter-spacing: -.04em; }
+    .project-feature p { max-width: 640px; margin: 12px 0 0; color: rgba(16,23,34,.74); font-size: 16px; line-height: 1.6; }
+    .project-link { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .project-link span { font-size: 23px; transition: transform .2s ease; }
+    .project-feature:hover .project-link span { transform: translateX(4px); }
+
     .capabilities {
       display: grid;
       grid-template-columns: 0.7fr 1.3fr;
@@ -239,6 +260,8 @@
       .visual { min-height: 390px; }
       .disc { right: 50%; transform: translateX(50%); }
       .capabilities { grid-template-columns: 1fr; gap: 44px; }
+      .project-feature { grid-template-columns: 1fr; gap: 22px; padding: 28px; }
+      .project-feature h2 { font-size: 36px; }
       .metrics { grid-template-columns: 1fr; }
       .metric { border-right: 0; border-bottom: 1px solid var(--line); }
       .metric:last-child { border-bottom: 0; }
@@ -313,6 +336,15 @@
         <div class="metric"><strong>24/7</strong><span>Systems engineered for scale.</span></div>
         <div class="metric"><strong>Zero</strong><span>Compromise on operational rigor.</span></div>
       </section>
+
+      <a class="project-feature" href="./braintrdr.html">
+        <div>
+          <div class="project-label">Our latest project</div>
+          <h2>Meet BrainTrdr.</h2>
+          <p>Explore our new R-powered market research workbench, built to bring historical market behaviour into focus.</p>
+        </div>
+        <div class="project-link">Discover BrainTrdr <span aria-hidden="true">&rarr;</span></div>
+      </a>
 
       <section class="capabilities" id="capabilities">
         <h2 class="section-title">What we<br>build.</h2>

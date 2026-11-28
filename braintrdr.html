@@ -32,7 +32,7 @@
     nav a { padding: 8px 0; border-bottom: 2px solid transparent; }
     nav a:hover { border-color: var(--ink); }
     main { padding-bottom: 100px; }
-    .hero { min-height: 610px; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 64px; }
+    .hero { min-height: 500px; display: grid; grid-template-columns: 1fr; align-items: center; }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--ink); }
     h1 { margin: 0; font: clamp(62px, 8vw, 108px)/.86 Georgia, "Times New Roman", serif; letter-spacing: -.065em; }
@@ -42,24 +42,52 @@
     .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid var(--ink); font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
     .button.primary { background: var(--ink); color: white; }
     .button.primary:hover { background: transparent; color: var(--ink); }
-    .terminal {
-      min-height: 390px; padding: 24px; border: 1px solid var(--ink); background: var(--blue);
-      box-shadow: 14px 14px 0 var(--green);
-    }
-    .terminal-head { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgba(16,23,34,.3); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .terminal-label { margin: 22px 0 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .chart { height: 174px; padding: 8px 0; border-bottom: 1px solid rgba(16,23,34,.3); background: repeating-linear-gradient(to bottom, transparent 0 42px, rgba(16,23,34,.1) 43px 44px); }
-    .chart svg { width: 100%; height: 100%; overflow: visible; }
-    .chart path { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
-    .chart path.secondary { stroke: #bd5a31; stroke-dasharray: 6 5; }
-    .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font-size: 12px; font-weight: 700; }
-    .legend span { display: inline-flex; align-items: center; gap: 7px; }
-    .legend i { width: 18px; height: 3px; background: var(--ink); }
-    .legend .second i { background: #bd5a31; }
-    .chart-note { margin: 22px 0 0; font-size: 12px; color: rgba(16,23,34,.65); }
     .intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; padding: 90px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     h2 { margin: 0; font: clamp(42px, 5vw, 68px)/.96 Georgia, serif; letter-spacing: -.04em; }
     .intro-copy { max-width: 720px; margin: 0; font-size: 18px; line-height: 1.7; color: rgba(16,23,34,.76); }
+    .screenshot-carousel {
+      max-width: 860px;
+      margin: 64px auto 80px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+    }
+    .carousel-image {
+      display: block;
+      width: 100%;
+      height: clamp(190px, 38vw, 360px);
+      object-fit: contain;
+      background: #0c1119;
+    }
+    .carousel-caption {
+      min-height: 92px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 22px;
+      border-top: 1px solid rgba(255,255,255,.16);
+    }
+    .carousel-caption h2 { font: 700 17px/1.3 Arial, Helvetica, sans-serif; letter-spacing: 0; }
+    .carousel-caption p { max-width: 520px; margin: 6px 0 0; color: rgba(255,255,255,.68); font-size: 13px; line-height: 1.5; }
+    .carousel-controls { display: flex; align-items: center; gap: 10px; padding: 0 22px 18px; }
+    .carousel-controls button {
+      display: inline-flex;
+      min-width: 42px;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.38);
+      background: transparent;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    .carousel-controls button:hover { background: rgba(255,255,255,.12); }
+    .carousel-controls button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .carousel-count { margin-left: auto; color: rgba(255,255,255,.68); font-size: 12px; font-variant-numeric: tabular-nums; }
     .desk-pro { margin-top: 72px; border: 1px solid var(--ink); background: var(--ink); color: white; }
     .desk-pro-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: 72px; padding: 48px 44px 42px; border-bottom: 1px solid rgba(255,255,255,.18); }
     .desk-pro-label { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
@@ -104,7 +132,6 @@
       nav { gap: 12px; font-size: 12px; }
       nav .nav-section { display: none; }
       .hero { grid-template-columns: 1fr; gap: 50px; padding: 70px 0 80px; }
-      .terminal { max-width: 620px; width: calc(100% - 14px); }
       .intro { grid-template-columns: 1fr; gap: 32px; }
       .desk-pro-head { grid-template-columns: 1fr; gap: 24px; padding: 38px 32px 34px; }
       .desk-benefits { grid-template-columns: 1fr; }
@@ -122,8 +149,11 @@
       h1 { font-size: 58px; }
       .hero-copy { font-size: 16px; }
       .actions { flex-direction: column; align-items: stretch; }
-      .terminal { padding: 20px 16px; }
       .desk-pro { margin-top: 48px; }
+      .screenshot-carousel { margin: 48px 0 56px; }
+      .carousel-image { height: 52vw; min-height: 180px; }
+      .carousel-caption { align-items: flex-start; flex-direction: column; gap: 0; padding: 16px 18px; }
+      .carousel-controls { padding: 0 18px 16px; }
       .desk-pro-head { gap: 18px; padding: 30px 22px; }
       .desk-pro h2 { font-size: 44px; }
       .desk-pro-lead { font-size: 16px; }
@@ -172,22 +202,24 @@
             <a class="button" href="#toolkit">Explore the toolkit</a>
           </div>
         </div>
-        <div class="terminal" role="img" aria-label="Illustrative chart comparing two historical market series">
-          <div class="terminal-head"><span>BrainTrdr / comparison</span><span>Historical view</span></div>
-          <div class="terminal-label">Relative performance · illustrative</div>
-          <div class="chart">
-            <svg viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 139 L35 127 L70 133 L105 98 L140 110 L175 76 L210 87 L245 66 L280 79 L315 48 L350 57 L385 35 L420 51 L460 22 L500 29"></path>
-              <path class="secondary" d="M0 151 L35 136 L70 143 L105 119 L140 126 L175 101 L210 110 L245 93 L280 103 L315 77 L350 87 L385 69 L420 80 L460 58 L500 65"></path>
-            </svg>
-          </div>
-          <div class="legend"><span><i></i>Series A</span><span class="second"><i></i>Series B</span></div>
-          <p class="chart-note">Concept illustration · not live market data or investment advice</p>
-        </div>
       </section>
       <section class="intro">
         <h2>From raw history<br>to perspective.</h2>
         <p class="intro-copy">A historical dataset can answer more than one question. BrainTrdr brings analysis and comparison into a single R-powered app, helping you inspect market behaviour over time, compare instruments or periods, and explore the details behind the bigger picture.</p>
+      </section>
+      <section class="screenshot-carousel" aria-label="BrainTrdr screenshots" tabindex="0">
+        <img class="carousel-image" src="./briantrdrdemos/2026-11-28_16-29-28.png" alt="Basket dispersion chart for a US mega-cap portfolio">
+        <div class="carousel-caption" aria-live="polite">
+          <div>
+            <h2>Basket dispersion</h2>
+            <p>Compare portfolio performance and dispersion across a selected universe.</p>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-prev" aria-label="Previous screenshot"><span aria-hidden="true">&larr;</span> Prev</button>
+          <button type="button" class="carousel-next" aria-label="Next screenshot">Next <span aria-hidden="true">&rarr;</span></button>
+          <span class="carousel-count" aria-live="polite">1 / 6</span>
+        </div>
       </section>
       <section class="desk-pro" aria-labelledby="desk-pro-title">
         <div class="desk-pro-head">
@@ -287,5 +319,68 @@
       </div>
     </div>
   </footer>
+  <script>
+    const screenshots = [
+      {
+        src: "./briantrdrdemos/2026-11-28_16-29-28.png",
+        alt: "Basket dispersion chart for a US mega-cap portfolio",
+        title: "Basket dispersion",
+        caption: "Compare portfolio performance and dispersion across a selected universe."
+      },
+      {
+        src: "./briantrdrdemos/2026-11-28_16-29-36.png",
+        alt: "Mean-reversion scanner table with constituent Z-scores",
+        title: "Mean-reversion scanner",
+        caption: "Review constituent weights, index levels, Z-scores, and regime signals."
+      },
+      {
+        src: "./briantrdrdemos/2026-11-28_16-29-42.png",
+        alt: "Portfolio drawdown and tail-risk chart",
+        title: "Drawdown & tail risk",
+        caption: "Monitor downside exposure across a configurable market window."
+      },
+      {
+        src: "./briantrdrdemos/2026-11-28_16-29-50.png",
+        alt: "Correlation matrix for the selected portfolio",
+        title: "Correlation matrix",
+        caption: "Inspect cross-asset relationships and changes in portfolio concentration."
+      },
+      {
+        src: "./briantrdrdemos/2026-11-28_16-29-55.png",
+        alt: "Constituent attribution table with weighted returns",
+        title: "Constituent attribution",
+        caption: "Trace weighted contributions and identify the positions moving the basket."
+      },
+      {
+        src: "./briantrdrdemos/2026-11-28_16-30-36.png",
+        alt: "Inverse-volatility preset configured for an AI infrastructure universe",
+        title: "Preset workspaces",
+        caption: "Use structured universes and weighting schemes for repeatable research."
+      }
+    ];
+    const carousel = document.querySelector(".screenshot-carousel");
+    const carouselImage = carousel.querySelector(".carousel-image");
+    const carouselTitle = carousel.querySelector(".carousel-caption h2");
+    const carouselCaption = carousel.querySelector(".carousel-caption p");
+    const carouselCount = carousel.querySelector(".carousel-count");
+    let activeScreenshot = 0;
+
+    function showScreenshot(index) {
+      activeScreenshot = (index + screenshots.length) % screenshots.length;
+      const screenshot = screenshots[activeScreenshot];
+      carouselImage.src = screenshot.src;
+      carouselImage.alt = screenshot.alt;
+      carouselTitle.textContent = screenshot.title;
+      carouselCaption.textContent = screenshot.caption;
+      carouselCount.textContent = `${activeScreenshot + 1} / ${screenshots.length}`;
+    }
+
+    carousel.querySelector(".carousel-prev").addEventListener("click", () => showScreenshot(activeScreenshot - 1));
+    carousel.querySelector(".carousel-next").addEventListener("click", () => showScreenshot(activeScreenshot + 1));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showScreenshot(activeScreenshot - 1);
+      if (event.key === "ArrowRight") showScreenshot(activeScreenshot + 1);
+    });
+  </script>
 </body>
 </html>
