@@ -143,35 +143,6 @@
       min-height: 430px;
     }
 
-    .disc {
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      right: 18px;
-      top: 24px;
-      border-radius: 50%;
-      background:
-        repeating-radial-gradient(circle, transparent 0 23px, rgba(16,23,34,.13) 24px 25px),
-        var(--green);
-    }
-
-    .tile {
-      position: absolute;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-    }
-
-    .tile.one { width: 210px; height: 150px; left: 0; bottom: 18px; background: var(--blue); }
-    .tile.two { width: 180px; height: 230px; right: 0; bottom: 0; background: var(--orange); }
-
-    .tile-label {
-      position: absolute;
-      left: 18px;
-      bottom: 16px;
-      font-family: Georgia, serif;
-      font-size: 32px;
-    }
-
     .metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -258,7 +229,6 @@
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 70px 0 40px; }
       .visual { min-height: 390px; }
-      .disc { right: 50%; transform: translateX(50%); }
       .capabilities { grid-template-columns: 1fr; gap: 44px; }
       .project-feature { grid-template-columns: 1fr; gap: 22px; padding: 28px; }
       .project-feature h2 { font-size: 36px; }
@@ -285,14 +255,12 @@
       .hero-copy { font-size: 16px; }
       .actions { flex-direction: column; }
       .visual { min-height: 330px; }
-      .disc { width: 300px; height: 300px; }
-      .tile.one { width: 160px; }
-      .tile.two { width: 140px; }
       footer { padding: 40px 20px; }
       .footer-inner { align-items: start; flex-direction: column; gap: 28px; }
       .footer-meta { text-align: left; }
     }
   </style>
+  <link rel="stylesheet" href="./site-polish.css">
 </head>
 <body>
   <div class="shell">
@@ -325,9 +293,38 @@
         </div>
 
         <div class="visual" aria-hidden="true">
-          <div class="disc"></div>
-          <div class="tile one"><span class="tile-label">01</span></div>
-          <div class="tile two"><span class="tile-label">02</span></div>
+          <div class="terminal-card">
+            <div class="terminal-topline">
+              <span class="terminal-monogram">M&amp;M</span>
+              <span>INDEPENDENT SYSTEMS STUDIO</span>
+              <span class="terminal-live">BUILDING</span>
+            </div>
+            <div class="terminal-copy">
+              <span>RESEARCH / ENGINEERING / MARKETS</span>
+              <strong>Find signal<br>in complexity.</strong>
+            </div>
+            <svg class="terminal-chart" viewBox="0 0 520 170" role="presentation">
+              <defs>
+                <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#c3f56a" stop-opacity=".3"></stop>
+                  <stop offset="100%" stop-color="#c3f56a" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <g class="terminal-chart-grid">
+                <line x1="0" y1="30" x2="520" y2="30"></line>
+                <line x1="0" y1="75" x2="520" y2="75"></line>
+                <line x1="0" y1="120" x2="520" y2="120"></line>
+              </g>
+              <path class="terminal-chart-area" d="M0 130 C35 126 43 112 78 116 S120 88 154 99 S200 119 234 88 S275 91 309 63 S350 82 386 52 S428 69 461 35 S494 43 520 16 V170 H0 Z"></path>
+              <path class="terminal-chart-line" d="M0 130 C35 126 43 112 78 116 S120 88 154 99 S200 119 234 88 S275 91 309 63 S350 82 386 52 S428 69 461 35 S494 43 520 16"></path>
+              <circle class="terminal-chart-point" cx="461" cy="35" r="6"></circle>
+            </svg>
+            <div class="terminal-stats">
+              <div class="terminal-stat"><b>01</b> RESEARCH</div>
+              <div class="terminal-stat"><b>02</b> SOFTWARE</div>
+              <div class="terminal-stat"><b>03</b> TRADING</div>
+            </div>
+          </div>
         </div>
       </section>
 

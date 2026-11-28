@@ -113,6 +113,7 @@
     .purchase-details { min-width: 0; }
     .purchase-details h3 { margin: 0 0 14px; font-size: 24px; }
     .purchase-details p { margin: 0 0 18px; line-height: 1.65; }
+    .purchase-notice { padding: 14px 16px; border-left: 3px solid var(--ink); background: rgba(255,255,255,.38); }
     .wallet { display: block; overflow-wrap: anywhere; margin: 14px 0 20px; padding: 14px 16px; border: 1px solid var(--ink); background: rgba(255,255,255,.38); font: 13px/1.5 monospace; user-select: all; }
     .purchase-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .features { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -175,6 +176,7 @@
     }
     @media (max-width: 360px) { nav { font-size: 9px; } }
   </style>
+  <link rel="stylesheet" href="./site-polish.css">
 </head>
 <body>
   <div class="shell">
@@ -278,11 +280,12 @@
         </div>
         <div class="purchase-details">
           <h3 id="purchase-title">Purchase BrainTrdr Desk Pro</h3>
+          <p class="purchase-notice"><strong>Coming soon:</strong> Windows support and payment through Gumroad.com. BrainTrdr Desk Pro is currently available for Linux, with payment by Bitcoin.</p>
           <p>Please confirm the current £100 BTC equivalent with us before payment. Send your purchase payment to this Bitcoin address:</p>
           <code class="wallet" aria-label="Bitcoin wallet address">bc1qy4dur2gdk6etxhftwhz4ndwydrewuhe4y0d7ea</code>
-          <p>After sending payment, please email <strong>marek.marekmitchelltrading@gmail.com</strong> with your preferred platform (Windows or Linux), BTC transaction ID, and purchase confirmation. We’ll verify the payment and respond with the appropriate executable or AppImage.</p>
+          <p>After sending payment, please email <strong>marek.marekmitchelltrading@gmail.com</strong> with your preferred platform (Linux), BTC transaction ID, and purchase confirmation. We’ll verify the payment and provide the Linux AppImage.</p>
           <div class="purchase-actions">
-            <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=Confirm%20BrainTrdr%20Desk%20Pro%20price%20and%20purchase&amp;body=Please%20confirm%20the%20current%20BTC%20equivalent%20of%20%C2%A3100%20before%20I%20purchase.%0A%0APreferred%20platform%3A%20%0ABTC%20transaction%20ID%20(if%20already%20sent)%3A%20%0A">Confirm price &amp; purchase</a>
+            <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=Confirm%20BrainTrdr%20Desk%20Pro%20price%20and%20purchase&amp;body=Please%20confirm%20the%20current%20BTC%20equivalent%20of%20%C2%A3100%20before%20I%20purchase.%0A%0APreferred%20platform%3A%20Linux%0ABTC%20transaction%20ID%20(if%20already%20sent)%3A%20%0A">Confirm price &amp; purchase</a>
           </div>
         </div>
       </section>
