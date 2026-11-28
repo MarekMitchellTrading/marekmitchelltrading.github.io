@@ -60,6 +60,33 @@
     .intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; padding: 90px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     h2 { margin: 0; font: clamp(42px, 5vw, 68px)/.96 Georgia, serif; letter-spacing: -.04em; }
     .intro-copy { max-width: 720px; margin: 0; font-size: 18px; line-height: 1.7; color: rgba(16,23,34,.76); }
+    .desk-pro { margin-top: 72px; border: 1px solid var(--ink); background: var(--ink); color: white; }
+    .desk-pro-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: 72px; padding: 48px 44px 42px; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .desk-pro-label { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .desk-pro-label::before { content: ""; width: 28px; height: 3px; background: var(--green); }
+    .desk-pro h2 { font-size: clamp(48px, 6vw, 76px); }
+    .desk-pro-lead { max-width: 760px; margin: 8px 0 0; color: rgba(255,255,255,.72); font-size: 17px; line-height: 1.7; }
+    .desk-capabilities { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .desk-capability { min-height: 210px; padding: 30px 34px 34px; border-right: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
+    .desk-capability:nth-child(2n) { border-right: 0; }
+    .desk-capability:last-child { grid-column: 1 / -1; min-height: 190px; border-bottom: 0; }
+    .desk-capability-number { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .desk-capability h3 { margin: 30px 0 10px; font-size: 20px; }
+    .desk-capability p { max-width: 520px; margin: 0; color: rgba(255,255,255,.68); line-height: 1.65; }
+    .desk-benefits { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; border: 1px solid var(--line); }
+    .desk-benefit { padding: 26px 28px; border-right: 1px solid var(--line); }
+    .desk-benefit:last-child { border-right: 0; }
+    .desk-benefit h3 { margin: 0 0 8px; font-size: 17px; }
+    .desk-benefit p { margin: 0; color: rgba(16,23,34,.68); line-height: 1.55; }
+    .purchase { display: grid; grid-template-columns: .7fr 1.3fr; gap: 56px; margin-top: 72px; padding: 44px; border: 1px solid var(--ink); background: var(--blue); }
+    .purchase-price { display: flex; align-items: baseline; gap: 10px; }
+    .purchase-price strong { font: 68px/.95 Georgia, serif; letter-spacing: -.05em; }
+    .purchase-price span { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .purchase-details { min-width: 0; }
+    .purchase-details h3 { margin: 0 0 14px; font-size: 24px; }
+    .purchase-details p { margin: 0 0 18px; line-height: 1.65; }
+    .wallet { display: block; overflow-wrap: anywhere; margin: 14px 0 20px; padding: 14px 16px; border: 1px solid var(--ink); background: rgba(255,255,255,.38); font: 13px/1.5 monospace; user-select: all; }
+    .purchase-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .features { display: grid; grid-template-columns: repeat(3, 1fr); }
     .feature { min-height: 260px; padding: 32px 28px; border-right: 1px solid var(--line); }
     .feature:first-child { padding-left: 0; }
@@ -79,6 +106,11 @@
       .hero { grid-template-columns: 1fr; gap: 50px; padding: 70px 0 80px; }
       .terminal { max-width: 620px; width: calc(100% - 14px); }
       .intro { grid-template-columns: 1fr; gap: 32px; }
+      .desk-pro-head { grid-template-columns: 1fr; gap: 24px; padding: 38px 32px 34px; }
+      .desk-benefits { grid-template-columns: 1fr; }
+      .desk-benefit { border-right: 0; border-bottom: 1px solid var(--line); }
+      .desk-benefit:last-child { border-bottom: 0; }
+      .purchase { grid-template-columns: 1fr; gap: 28px; }
     }
     @media (max-width: 600px) {
       .shell { padding: 0 20px; }
@@ -91,6 +123,18 @@
       .hero-copy { font-size: 16px; }
       .actions { flex-direction: column; align-items: stretch; }
       .terminal { padding: 20px 16px; }
+      .desk-pro { margin-top: 48px; }
+      .desk-pro-head { gap: 18px; padding: 30px 22px; }
+      .desk-pro h2 { font-size: 44px; }
+      .desk-pro-lead { font-size: 16px; }
+      .desk-capabilities { grid-template-columns: 1fr; }
+      .desk-capability, .desk-capability:nth-child(2n), .desk-capability:last-child { grid-column: auto; min-height: auto; padding: 26px 22px 30px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+      .desk-capability:last-child { border-bottom: 0; }
+      .desk-capability h3 { margin-top: 20px; }
+      .desk-benefit { padding: 22px; }
+      .purchase { margin-top: 48px; padding: 30px 22px; }
+      .purchase-price strong { font-size: 54px; }
+      .purchase-actions { flex-direction: column; align-items: stretch; }
       .features { grid-template-columns: 1fr; }
       .feature, .feature:first-child { min-height: auto; padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .feature h3 { margin-top: 22px; }
@@ -144,6 +188,71 @@
       <section class="intro">
         <h2>From raw history<br>to perspective.</h2>
         <p class="intro-copy">A historical dataset can answer more than one question. BrainTrdr brings analysis and comparison into a single R-powered app, helping you inspect market behaviour over time, compare instruments or periods, and explore the details behind the bigger picture.</p>
+      </section>
+      <section class="desk-pro" aria-labelledby="desk-pro-title">
+        <div class="desk-pro-head">
+          <div>
+            <div class="desk-pro-label">BrainTrdr Desk Pro</div>
+            <h2 id="desk-pro-title">Risk, measured.</h2>
+          </div>
+          <p class="desk-pro-lead">A quantitative risk and dispersion intelligence workspace for systematic traders, family offices, and portfolio teams monitoring cross-asset regime shifts. Unify basket dispersion, mean-reversion signals, tail-risk diagnostics, and team alerting in a single operational view.</p>
+        </div>
+        <div class="desk-capabilities">
+          <article class="desk-capability">
+            <span class="desk-capability-number">01 / DISPERSION</span>
+            <h3>Basket dispersion & relative value</h3>
+            <p>Track constituent spreads, benchmark divergence, and ±1 standard deviation bands across custom universes and weighting schemes.</p>
+          </article>
+          <article class="desk-capability">
+            <span class="desk-capability-number">02 / SIGNALS</span>
+            <h3>Mean-reversion thresholding</h3>
+            <p>Configure Z-score thresholds to flag stretched positions and regime anomalies across defined lookback windows and intervals.</p>
+          </article>
+          <article class="desk-capability">
+            <span class="desk-capability-number">03 / RISK</span>
+            <h3>Drawdown & correlation intelligence</h3>
+            <p>Monitor drawdown exposure, volatility, beta, alpha, constituent attribution, and shifting correlations before concentration risk compounds.</p>
+          </article>
+          <article class="desk-capability">
+            <span class="desk-capability-number">04 / DISPATCH</span>
+            <h3>Team alerts & audit exports</h3>
+            <p>Route threshold alerts to Slack or Discord webhooks and export underlying datasets to CSV for modeling, attribution, and compliance workflows.</p>
+          </article>
+          <article class="desk-capability">
+            <span class="desk-capability-number">05 / ARCHITECTURE</span>
+            <h3>Flexible data & deployment</h3>
+            <p>Connect live and historical market feeds, including Alpaca, and support structured preset workflows for multi-asset universes.</p>
+          </article>
+        </div>
+      </section>
+      <div class="desk-benefits" aria-label="Why desks adopt BrainTrdr Desk Pro">
+        <article class="desk-benefit">
+          <h3>Faster research-to-alert cycles</h3>
+          <p>Move from static spreadsheet checks to continuous monitoring and automated notifications.</p>
+        </article>
+        <article class="desk-benefit">
+          <h3>A shared quantitative language</h3>
+          <p>Give portfolio managers, analysts, and execution leads one view of dispersion and tail exposure.</p>
+        </article>
+        <article class="desk-benefit">
+          <h3>Lower internal tooling overhead</h3>
+          <p>Offload recurring visualization, alerting, and export plumbing to stay focused on research.</p>
+        </article>
+      </div>
+      <section class="purchase" aria-labelledby="purchase-title">
+        <div>
+          <div class="purchase-price"><strong>£100</strong><span>GBP</span></div>
+          <p>Paid in BTC at the value shown at the time of purchase.</p>
+        </div>
+        <div class="purchase-details">
+          <h3 id="purchase-title">Purchase BrainTrdr Desk Pro</h3>
+          <p>Please confirm the current £100 BTC equivalent with us before payment. Send your purchase payment to this Bitcoin address:</p>
+          <code class="wallet" aria-label="Bitcoin wallet address">bc1qy4dur2gdk6etxhftwhz4ndwydrewuhe4y0d7ea</code>
+          <p>After sending payment, please email <strong>marek.marekmitchelltrading@gmail.com</strong> with your preferred platform (Windows or Linux), BTC transaction ID, and purchase confirmation. We’ll verify the payment and respond with the appropriate executable or AppImage.</p>
+          <div class="purchase-actions">
+            <a class="button primary" href="mailto:marek.marekmitchelltrading@gmail.com?subject=Confirm%20BrainTrdr%20Desk%20Pro%20price%20and%20purchase&amp;body=Please%20confirm%20the%20current%20BTC%20equivalent%20of%20%C2%A3100%20before%20I%20purchase.%0A%0APreferred%20platform%3A%20%0ABTC%20transaction%20ID%20(if%20already%20sent)%3A%20%0A">Confirm price &amp; purchase</a>
+          </div>
+        </div>
       </section>
       <section class="features" id="toolkit" aria-label="BrainTrdr analysis tools">
         <article class="feature">
